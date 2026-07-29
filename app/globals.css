@@ -1,0 +1,370 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-victor-mono);
+  --font-mono: var(--font-victor-mono);
+  --font-heading: var(--font-imbue);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  
+  --color-brand-primary: #0b6839;
+  --color-brand-accent: #fee101;
+  --color-brand-pink: #ff0080;
+  --color-brand-black: #000000;
+  --color-brand-offwhite: #fffbe8;
+}
+
+:root {
+  --background: #0b6839;
+  --foreground: #ffffff;
+  --card: #0b6839;
+  --card-foreground: #ffffff;
+  --popover: #0b6839;
+  --popover-foreground: #ffffff;
+  --primary: #0b6839;
+  --primary-foreground: #ffffff;
+  --secondary: #fee101;
+  --secondary-foreground: #000000;
+  --muted: #0b6839;
+  --muted-foreground: #fee101;
+  --accent: #ff0080;
+  --accent-foreground: #ffffff;
+  --destructive: #dc2626;
+  --border: #0b6839;
+  --input: #0b6839;
+  --ring: #fee101;
+  --chart-1: #0b6839;
+  --chart-2: #fee101;
+  --chart-3: #ff0080;
+  --chart-4: #ffffff;
+  --chart-5: #cccccc;
+  --radius: 0.625rem;
+  --sidebar: #0b6839;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #fee101;
+  --sidebar-primary-foreground: #000000;
+  --sidebar-accent: #ff0080;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #0b6839;
+  --sidebar-ring: #fee101;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+    outline-color: color-mix(in oklch, var(--ring) 50%, transparent);
+  }
+  body {
+    background-color: var(--background);
+    color: #ffffff;
+    font-family: var(--font-victor-mono);
+  }
+  html {
+    background-color: #0B6839;
+    scroll-behavior: smooth;
+  }
+  ::selection {
+    background-color: #fee101;
+    color: #000000;
+  }
+}
+
+@layer utilities {
+  .font-heading {
+    font-family: var(--font-imbue);
+  }
+  
+  .font-body {
+    font-family: var(--font-victor-mono);
+  }
+  
+  .text-brand-primary {
+    color: #0b6839;
+  }
+  
+  .text-brand-accent {
+    color: #fee101;
+  }
+  
+  .text-brand-pink {
+    color: #ff0080;
+  }
+  
+  .text-brand-white {
+    color: #ffffff;
+  }
+
+  .text-brand-offwhite {
+    color: #fffbe8;
+  }
+  
+  .bg-brand-primary {
+    background-color: #0b6839;
+  }
+  
+  .bg-brand-accent {
+    background-color: #fee101;
+  }
+  
+  .bg-brand-pink {
+    background-color: #ff0080;
+  }
+  
+  .bg-brand-black {
+    background-color: #000000;
+  }
+  
+  .bg-brand-white {
+    background-color: #ffffff;
+  }
+
+  .bg-brand-offwhite {
+    background-color: #fffbe8;
+  }
+  
+  .border-brand-primary {
+    border-color: #0b6839;
+  }
+  
+  .border-brand-accent {
+    border-color: #fee101;
+  }
+  
+  .border-brand-pink {
+    border-color: #ff0080;
+  }
+  
+  .border-brand-white {
+    border-color: #ffffff;
+  }
+  
+  .text-responsive-hero {
+    font-size: clamp(3rem, 12vw, 8rem);
+    line-height: 0.95;
+    letter-spacing: 0;
+  }
+  
+  .text-responsive-section {
+    font-size: clamp(2rem, 6vw, 4rem);
+    line-height: 1.1;
+  }
+  
+  .text-responsive-card {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+  }
+  
+  .animate-marquee {
+    animation: marquee 30s linear infinite;
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+  
+  .animate-bounce-subtle {
+    animation: bounceSubtle 2s ease-in-out infinite;
+  }
+  
+  .glass-effect {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  
+  .gradient-text {
+    background: linear-gradient(135deg, #0b6839, #fee101);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .brutalist-shadow {
+    box-shadow: 4px 4px 0 #fee101;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(2deg);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(254, 225, 1, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 30px 15px rgba(254, 225, 1, 0);
+  }
+}
+
+@keyframes bounceSubtle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Custom Scrollbar ── */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b6839;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #fee101;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ffd700;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #fee101 #0b6839;
+}
+
+/* ── Animated Gradient Text (for "Less Noise. More Signal") ── */
+
+.gradient-text {
+  background: linear-gradient(135deg, #fee101, #fffbe8, #fee101);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 4s ease-in-out infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* CTA button glow — draws attention to primary actions */
+@keyframes ctaGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(254, 225, 1, 0), 0 0 0 0 rgba(254, 225, 1, 0);
+  }
+  50% {
+    box-shadow: 0 0 18px 4px rgba(254, 225, 1, 0.3), 0 0 40px 8px rgba(254, 225, 1, 0.1);
+  }
+}
+
+.cta-button-glow {
+  animation: ctaGlow 3s ease-in-out infinite;
+  animation-delay: 0s; /* make glow start immediately */
+  transition: transform 60ms linear, filter 60ms linear; /* fast hover response fallback */
+}
+
+/* Fast CSS hover for critical CTA to eliminate JS animation lag */
+.fast-cta {
+  transition: transform 40ms linear, filter 40ms linear;
+  will-change: transform;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.fast-cta:hover {
+  transform: scale(1.06);
+}
+.fast-cta:active {
+  transform: scale(0.98);
+}
+
+/* Global interactive element transitions */
+a, button {
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+a:focus-visible, button:focus-visible {
+  outline: 2px solid #fee101;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-button-glow {
+    animation: none;
+  }
+}
